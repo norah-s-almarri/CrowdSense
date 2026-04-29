@@ -1,0 +1,343 @@
+/* =========================================================
+   SIGN IN – signin.css
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-dark:       #05091a;
+  --bg-panel:      #080e24;
+  --bg-right:      #060b1e;
+  --accent-blue:   #1a6dff;
+  --accent-purple: #7c3aed;
+  --text-primary:  #ffffff;
+  --text-muted:    #8898c4;
+  --input-bg:      #0d1530;
+  --input-border:  #1e2d55;
+  --input-focus:   #1a6dff;
+  --ring-color:    rgba(140, 80, 220, 0.55);
+  --particle-col:  rgba(160, 80, 240, 0.7);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Exo 2', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ---- LAYOUT ---- */
+.page-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ---- LEFT PANEL ---- */
+.left-panel {
+  position: relative;
+  width: 49%;
+  background: radial-gradient(ellipse at 50% 40%, #1a0a30 0%, #08061a 55%, #030510 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 48px;
+  justify-content: center;
+}
+
+/* Eye visual – pure CSS recreation */
+.eye-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  width: 420px;
+  height: 260px;
+}
+
+.eye-placeholder { display: none; }
+
+/* Outer eye shape */
+.eye-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 55% at 50% 50%,
+    transparent 30%, rgba(110, 60, 200, 0.3) 60%, rgba(80, 30, 160, 0.15) 80%);
+  clip-path: ellipse(47% 38% at 50% 50%);
+  filter: drop-shadow(0 0 40px rgba(140, 80, 255, 0.5));
+}
+
+/* Metallic eye outline – top/bottom lids */
+.eye-container::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px solid rgba(180, 120, 255, 0.25);
+  clip-path: ellipse(47% 38% at 50% 50%);
+  box-shadow:
+    inset 0 0 60px rgba(120, 60, 220, 0.15),
+    0 0 60px rgba(120, 60, 220, 0.2);
+}
+
+/* Concentric rings */
+.eye-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--ring-color);
+  animation: pulseRing 4s ease-in-out infinite;
+}
+.r1 { width: 200px; height: 200px; animation-delay: 0s; border-color: rgba(160,100,255,0.4); }
+.r2 { width: 150px; height: 150px; animation-delay: 0.4s; border-color: rgba(150,90,250,0.35); }
+.r3 { width: 100px; height: 100px; animation-delay: 0.8s; border-color: rgba(140,80,245,0.3); }
+.r4 { width:  55px; height:  55px; animation-delay: 1.2s; border-color: rgba(130,70,240,0.25); }
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.03); }
+}
+
+/* Pupil */
+.eye-pupil {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 36px; height: 36px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #c8e8ff 0%, #7ab8f5 40%, #2a5bce 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(120, 180, 255, 0.8), 0 0 40px rgba(80, 140, 255, 0.5);
+  animation: blink 6s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,45%,55%,100% { transform: translate(-50%, -50%) scaleY(1); }
+  50%             { transform: translate(-50%, -50%) scaleY(0.05); }
+}
+
+.eye-glow {
+  position: absolute;
+  top: 20%; left: 50%;
+  transform: translateX(-50%);
+  width: 300px; height: 200px;
+  background: radial-gradient(ellipse, rgba(120, 40, 220, 0.25) 0%, transparent 70%);
+  filter: blur(30px);
+  animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+/* Particle field */
+.particle-field {
+  position: absolute;
+  bottom: -40px; left: 0; right: 0;
+  height: 200px;
+}
+
+/* Brand text */
+.brand-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.brand-sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: rgba(200, 180, 255, 0.7);
+  margin-bottom: 6px;
+}
+
+.brand-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: rgba(220, 210, 255, 0.85);
+  text-shadow: 0 0 20px rgba(160, 100, 255, 0.4);
+}
+
+/* ---- RIGHT PANEL ---- */
+.right-panel {
+  flex: 1;
+  background: var(--bg-right);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.form-title {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.form-subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+  line-height: 1.5;
+}
+
+.field-group {
+  margin-bottom: 22px;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 10px;
+  padding: 15px 18px;
+  color: var(--text-primary);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.field-input::placeholder { color: rgba(136, 152, 196, 0.6); }
+
+.field-input:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(26, 109, 255, 0.15);
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  width: 22px; height: 22px;
+  padding: 0;
+  transition: color 0.2s;
+}
+.toggle-pw:hover { color: var(--text-primary); }
+.toggle-pw svg { width: 20px; height: 20px; }
+
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: #1a6dff;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 8px;
+  margin-bottom: 24px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(26, 109, 255, 0.35);
+}
+.btn-primary:hover {
+  background: #2277ff;
+  box-shadow: 0 6px 28px rgba(26, 109, 255, 0.5);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.alt-link {
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.link-bold {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.link-bold:hover { color: #4d8fff; }
+
+/* ---- TOAST ---- */
+.toast {
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #1a2540;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 9999;
+  border: 1px solid #2a3d6a;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.success { border-color: #1a6dff; }
+.toast.error   { border-color: #e53e3e; }
+
+/* Particle canvas */
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Metallic eye structure lines */
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 520px; height: 320px;
+  transform: translate(-50%, -58%);
+  background:
+    linear-gradient(135deg, rgba(160,80,255,0.12) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(160,80,255,0.12) 0%, transparent 50%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  filter: blur(2px);
+}
+
+/* Lower particle/dust field */
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%,
+    rgba(100, 40, 200, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}

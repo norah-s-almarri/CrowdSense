@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+VirtualEnviroment/
+__MACOSX/
+checkpoints_local/
+*.pt
+*.pth
+uploads/

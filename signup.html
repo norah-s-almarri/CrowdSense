@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up – Crowd Scene Emotion Recognition</title>
+  <link rel="stylesheet" href="signup.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="eye-container">
+        <div class="eye-glow"></div>
+        <div class="eye-rings">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+        </div>
+        <div class="eye-pupil"></div>
+      </div>
+      <div class="brand-text">
+        <p class="brand-sub">Crowd Scene</p>
+        <h1 class="brand-title">EMOTION RECOGNITION SYSTEM</h1>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="form-outer">
+        <h2 class="form-title">Welcome!</h2>
+
+        <div class="glass-card">
+          <div class="field-group">
+            <label class="field-label" for="signup-name">Name</label>
+            <input
+              class="field-input"
+              type="text"
+              id="signup-name"
+              placeholder="Your full name"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-email">Email</label>
+            <input
+              class="field-input"
+              type="email"
+              id="signup-email"
+              placeholder="Your email address"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-password">Password</label>
+            <div class="input-wrapper">
+              <input
+                class="field-input"
+                type="password"
+                id="signup-password"
+                placeholder="Your password"
+                autocomplete="new-password"
+              />
+              <button class="toggle-pw" id="togglePwSignup" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+  <label class="field-label" for="signup-confirm-password">Confirm Password</label>
+  <div class="input-wrapper">
+    <input
+      class="field-input"
+      type="password"
+      id="signup-confirm-password"
+      placeholder="Re-enter your password"
+    />
+    <button class="toggle-pw" id="toggleConfirmPw" type="button" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+          <!-- Password strength bar -->
+          <div class="pw-strength" id="pwStrength" style="display:none">
+            <div class="pw-bar">
+              <div class="pw-fill" id="pwFill"></div>
+            </div>
+            <span class="pw-label" id="pwLabel"></span>
+          </div>
+
+          <button class="btn-primary" onclick="handleSignUp()">SIGN UP</button>
+
+          <p class="alt-link">
+            Already have an account?
+            <a href="signin.html" class="link-bold">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

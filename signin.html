@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In – Crowd Scene Emotion Recognition</title>
+  <link rel="stylesheet" href="signin.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="eye-container">
+        <div class="eye-glow"></div>
+        <img src="https://i.imgur.com/placeholder.png" alt="" class="eye-placeholder" id="eyeVisual"/>
+        <div class="eye-rings">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+        </div>
+        <div class="eye-pupil"></div>
+        <div class="particle-field" id="particleField"></div>
+      </div>
+      <div class="brand-text">
+        <p class="brand-sub">Crowd Scene</p>
+        <h1 class="brand-title">EMOTION RECOGNITION SYSTEM</h1>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="form-container">
+        <h2 class="form-title">Nice to see you!</h2>
+        <p class="form-subtitle">Enter your email and password to sign in</p>
+
+        <div class="field-group">
+          <label class="field-label" for="signin-email">Email</label>
+          <input
+            class="field-input"
+            type="email"
+            id="signin-email"
+            placeholder="Your email address"
+            autocomplete="email"
+          />
+        </div>
+<div class="field-group">
+          <label class="field-label" for="signin-password">Password</label>
+          <div class="input-wrapper">
+            <input
+              class="field-input"
+              type="password"
+              id="signin-password"
+              placeholder="Your password"
+              autocomplete="current-password"
+            />
+            <button class="toggle-pw" id="togglePw" tabindex="-1" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <div style="text-align: right; margin-top: 8px;">
+          <a href="forgot.html" class="link-bold" style="font-size: 13px;">Forgot Password?</a>          </div>
+        </div>
+
+        <button class="btn-primary" id="signinBtn" onclick="handleSignIn()">SIGN IN</button>
+
+        <p class="alt-link">
+          Don't have an account?
+          <a href="signup.html" class="link-bold">Sign up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

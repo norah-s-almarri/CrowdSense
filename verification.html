@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verification – Crowd Scene Emotion Recognition</title>
+  <link rel="stylesheet" href="verification.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="eye-container">
+        <div class="eye-glow"></div>
+        <div class="eye-rings">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+        </div>
+        <div class="eye-pupil"></div>
+      </div>
+      <div class="brand-text">
+        <p class="brand-sub">Crowd Scene</p>
+        <h1 class="brand-title">EMOTION RECOGNITION SYSTEM</h1>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="form-outer">
+        <h2 class="form-title">Verification</h2>
+
+        <div class="glass-card">
+          <p class="verify-msg">A verification code has been<br/>sent to your email</p>
+
+          <label class="field-label">Please enter the code</label>
+          <div class="otp-row">
+            <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="otp0" />
+            <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="otp1" />
+            <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="otp2" />
+            <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="otp3" />
+            <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="otp4" />
+          </div>
+
+          <button class="btn-primary" onclick="handleVerify()">Verify</button>
+
+          <p class="resend-link">
+            Didn't get the code?
+            <a href="#" class="link-bold" id="resendLink" onclick="handleResend(event)">Resend it</a>
+          </p>
+
+          <!-- Countdown timer -->
+          <p class="countdown" id="countdown" style="display:none">Resend in <span id="timer">60</span>s</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

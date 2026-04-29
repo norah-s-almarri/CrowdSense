@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Analysis – Emotion Recognition System</title>
+  <link rel="stylesheet" href="dashboard-layout.css"/>
+  <link rel="stylesheet" href="live_analysis.css"/>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">
+      <div class="logo-icon">
+        <img src="BlueLogo.png" alt="Logo" class="custom-logo-img">
+      </div>
+      <div class="logo-text">Emotion recognition<span>system</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item" data-page="dashboard">
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        Dashboard
+      </a>
+      <a href="live_analysis.html" class="nav-item active" data-page="live">
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+        Live Analysis
+      </a>
+      <a href="recorded_analysis.html" class="nav-item" data-page="recorded">
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="2"/><polygon points="10,8 16,12 10,16"/></svg></span>
+        Recorded Analysis
+      </a>
+      <a href="alerts.html" class="nav-item" data-page="alerts">
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        Alerts
+      </a>
+      <div class="nav-section-label">Account</div>
+      <a href="account_settings.html" class="nav-item"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>Settings</a>
+      <button class="nav-item" onclick="handleLogout()"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>Logout</button>
+    </nav>
+    <div class="sidebar-help">
+      <div class="help-icon">?</div>
+      <div class="help-title">Need help?</div>
+      <div class="help-desc">Please check our docs</div>
+      <button class="help-btn">DOCUMENTATION</button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="topbar-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="bell-badge"></span></div>
+    </header>
+
+    <div class="page-content">
+      <!-- Header -->
+      <div class="page-header live-header">
+        <div>
+          <h1 class="page-title">Live Emotion Analysis</h1>
+          <p class="page-sub">Real-time crowd emotion monitoring</p>
+        </div>
+        <div class="live-header-right">
+          <div class="live-badge">
+            <span class="live-dot"></span>LIVE
+          </div>
+          <div class="detected-badge">
+            Detected: <strong id="detectedCount">28</strong>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="live-grid">
+        <!-- Left Column -->
+        <div class="live-left">
+          <!-- Camera Info Card -->
+          <div class="card cam-info-card">
+            <div class="cam-header">
+              <div class="cam-location">
+                <span class="location-pin">📍</span>
+                <span class="cam-name">Main Entrance</span>
+                <span class="cam-id">Cam 01</span>
+              </div>
+              <div class="fps-selector">
+                FPS: <span id="currentFps">25</span>
+                <select id="fpsSelect" onchange="changeFps(this.value)">
+                  <option value="15">15</option>
+                  <option value="25" selected>25</option>
+                  <option value="30">30</option>
+                  <option value="60">60</option>
+                </select>
+              </div>
+            </div>
+
+            <h3 class="cam-section-title">Camera &amp; Analysis info</h3>
+
+            <div class="info-list">
+              <div class="info-row-cam">
+                <span class="info-dot"></span>
+                <span class="info-key">Resolution:</span>
+                <span class="info-val-cam">1920 x 1080</span>
+              </div>
+              <div class="info-row-cam">
+                <span class="info-dot"></span>
+                <span class="info-key">Total Detected:</span>
+                <span class="info-val-cam detected">128</span>
+              </div>
+              <div class="info-row-cam">
+                <span class="info-dot"></span>
+                <span class="info-key">Processing Rate:</span>
+                <span class="info-val-cam">45 ms</span>
+              </div>
+              <div class="info-row-cam">
+                <span class="info-dot"></span>
+                <span class="info-key">Data Retention:</span>
+                <span class="info-val-cam">No Facial Data Stored</span>
+              </div>
+              <div class="info-row-cam">
+                <span class="info-dot"></span>
+                <span class="info-key">Sentiment Analysis:</span>
+                <span class="info-val-cam active-badge">Active</span>
+              </div>
+            </div>
+
+            <p class="privacy-disclaimer">Video is  processing in real-time. No facial data is stored</p>
+          </div>
+
+          <!-- Timeline Card -->
+          <div class="card timeline-card">
+            <div class="timeline-header">
+              <span class="card-title">Real-time Timeline</span>
+              <div class="time-filters">
+                <button class="time-btn active" onclick="setTimeRange(this,'5')">Last 5 min</button>
+                <button class="time-btn" onclick="setTimeRange(this,'15')">15 min</button>
+                <button class="time-btn" onclick="setTimeRange(this,'30')">30 min</button>
+              </div>
+            </div>
+            <div class="chart-area">
+              <div class="chart-y-labels">
+                <span>1</span><span>0.8</span><span>0.6</span><span>0.4</span><span>0.2</span><span>0</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="liveTimelineChart" width="640" height="200"></canvas>
+              </div>
+            </div>
+            <div class="chart-x-labels">
+              <span>10:00</span><span>10:20</span><span>10:40</span><span>11:00</span>
+              <span>11:20</span><span>11:40</span><span>12:00</span><span>12:20</span>
+              <span>12:40</span><span>01:00</span><span>01:20</span><span>01:40</span>
+            </div>
+            <div class="chart-x-title">Time</div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="live-right">
+          <!-- Emotion Distribution -->
+          <div class="card distrib-card">
+            <div class="card-title">Emotion Distribution</div>
+            <div class="donut-wrap">
+              <canvas id="donutChart" width="180" height="180"></canvas>
+              <div class="donut-center">
+                <div class="donut-pct">65%</div>
+                <div class="donut-label">Positive</div>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <div class="donut-leg-item"><span class="donut-dot" style="background:#22c55e"></span>Positive</div>
+              <div class="donut-leg-item"><span class="donut-dot" style="background:#eab308"></span>Neutral</div>
+              <div class="donut-leg-item"><span class="donut-dot" style="background:#ef4444"></span>Negative</div>
+            </div>
+            <div class="dominant-emotion">
+              Dominant Emotion: <span class="dominant-val positive">Positive</span>
+            </div>
+          </div>
+
+          <!-- Live Alerts -->
+          <div class="card alerts-card">
+            <div class="card-title">Live Alerts</div>
+            <div class="live-alert-item danger">
+              <div class="alert-bar"></div>
+              <div class="alert-body">
+                <p class="alert-title">Negative Spike Detected</p>
+                <div class="alert-footer">
+                  <span class="alert-sub">Recent alerts ago</span>
+                  <span class="alert-time">10:19 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reset Password – Crowd Scene</title>
+  <link rel="stylesheet" href="signin.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="left-panel">
+      <div class="eye-container">
+        <div class="eye-glow"></div>
+        <img src="https://i.imgur.com/placeholder.png" alt="" class="eye-placeholder" id="eyeVisual"/>
+        <div class="eye-rings">
+          <div class="ring r1"></div><div class="ring r2"></div>
+          <div class="ring r3"></div><div class="ring r4"></div>
+        </div>
+        <div class="eye-pupil"></div>
+        <div class="particle-field" id="particleField"></div>
+      </div>
+      <div class="brand-text">
+        <p class="brand-sub">Crowd Scene</p>
+        <h1 class="brand-title">EMOTION RECOGNITION SYSTEM</h1>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="form-container">
+        
+        <div id="step-1-request">
+          <h2 class="form-title">Reset Password</h2>
+          <p class="form-subtitle">Enter your registered email to receive an OTP.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="forgot-email">Email</label>
+            <input class="field-input" type="email" id="forgot-email" placeholder="Your email address" />
+          </div>
+
+          <button class="btn-primary" id="requestOtpBtn" onclick="requestResetOTP()">SEND OTP</button>
+          
+          <p class="alt-link">
+            Remembered it? <a href="signin.html" class="link-bold">Sign in</a>
+          </p>
+        </div>
+
+        <div id="step-2-reset" style="display: none;">
+          <h2 class="form-title">Set New Password</h2>
+          <p class="form-subtitle">Enter the OTP sent to your email and your new password.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="reset-otp">OTP Code</label>
+            <input class="field-input" type="text" id="reset-otp" placeholder="Enter 5-digit OTP" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reset-password">New Password</label>
+            <input class="field-input" type="password" id="reset-password" placeholder="Enter new password" />
+          </div>
+
+          <button class="btn-primary" id="resetBtn" onclick="confirmPasswordReset()">RESET PASSWORD</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
